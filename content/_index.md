@@ -169,9 +169,15 @@ teaching:
   - { place: "Paris-Est Créteil University", role: "Lecturer in Data Engineering" }
 
 side:
+  - title: "H-Kayne"
+    tag: "Mac calendar"
+    url: "https://h-kayne.fakir.dev"
+    icon: "/images/h-kayne.png"
+    description: "I use H-Kayne to see my client calendars together, block out busy time without sharing meeting details, and find interview slots that leave room for lunch."
+    stack: ["SwiftUI", "Blood", "EventKit"]
   - title: "B23 Dossier de Vol"
     tag: "Aviation"
     url: "https://aero.fakir.dev"
-    description: "A Streamlit app to prep VFR flights on the Bristell B23 (F-HBTI / F-HRDV). Reproduces the 9 sections of an ACAF flight dossier: weather, NOTAM, navlog with wind triangle, performance interpolation, fuel planning, weight & balance with envelope checks, and PDF export. Built it because I'm training as a pilot at Aéroclub Air France and wanted prep to be faster."
+    description: "Before a VFR flight in the Bristell B23, I pull together weather, NOTAMs, my navigation log, fuel and weight calculations, then export a PDF for Aéroclub Air France."
     stack: ["Python", "Streamlit", "pandas", "matplotlib", "fpdf2"]
 ---

@@ -37,8 +37,35 @@
     </div>
   </section>
 
+  <section id="tools" class="rz__section" aria-labelledby="tools-heading">
+    <h2 class="rz__h" id="tools-heading"><span class="rz__num" id="side">02</span> Tools I use</h2>
+    <div class="rz__tools">
+      {{- range .Params.side }}
+      <a class="rz__side" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+        <div class="rz__side-head">
+          {{- with .icon }}
+          <img width="44" height="44" src="{{ . | relURL }}" alt="">
+          {{- else }}
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="11" fill="#204666"/>
+            <g transform="rotate(35 22 22)" fill="#fff">
+              <path d="M22 8c1.6 0 2.2 2.5 2.2 4.7v5.1l10.7 6.7v2.6l-10.7-3v6.2l3.5 2.6V35L22 33.7 16.3 35v-2.1l3.5-2.6v-6.2l-10.7 3v-2.6l10.7-6.7v-5.1C19.8 10.5 20.4 8 22 8Z"/>
+            </g>
+          </svg>
+          {{- end }}
+          <span class="rz__side-tag">{{ .tag }}</span>
+        </div>
+        <h3 class="rz__side-title">{{ .title }}</h3>
+        <p class="rz__side-desc">{{ .description }}</p>
+        <ul class="rz__stack">{{- range .stack }}<li>{{ . }}</li>{{- end }}</ul>
+        <span class="rz__side-link">{{ .url | replaceRE "^https?://" "" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+
   <section id="experience" class="rz__section">
-    <h2 class="rz__h"><span class="rz__num">02</span> Experience</h2>
+    <h2 class="rz__h"><span class="rz__num">03</span> Experience</h2>
     <ol class="rz__list">
       {{- range .Params.experience }}
       <li class="rz__job">
@@ -67,7 +94,7 @@
   </section>
 
   <section id="skills" class="rz__section">
-    <h2 class="rz__h"><span class="rz__num">03</span> Skills</h2>
+    <h2 class="rz__h"><span class="rz__num">04</span> Skills</h2>
     <div class="rz__skills">
       {{- range .Params.skills }}
       <div class="rz__skill">
@@ -79,31 +106,12 @@
   </section>
 
   <section id="education" class="rz__section">
-    <h2 class="rz__h"><span class="rz__num">04</span> Education</h2>
+    <h2 class="rz__h"><span class="rz__num">05</span> Education</h2>
     {{- range .Params.education }}
     <div class="rz__line">
       <strong>{{ .degree }}</strong>, {{ .field }}
       <span class="rz__line-meta">{{ .school }} · {{ .year }}</span>
     </div>
-    {{- end }}
-  </section>
-
-  <section id="side" class="rz__section">
-    <h2 class="rz__h"><span class="rz__num">05</span> Beyond Code</h2>
-    {{- range .Params.side }}
-    <a class="rz__side" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-      <div class="rz__side-head">
-        <h3 class="rz__side-title">{{ .title }}</h3>
-        {{- with .tag }}<span class="rz__side-tag">✈ {{ . }}</span>{{- end }}
-      </div>
-      {{- with .description }}<p class="rz__side-desc">{{ . }}</p>{{- end }}
-      {{- with .stack }}
-      <ul class="rz__stack">
-        {{- range . }}<li>{{ . }}</li>{{- end }}
-      </ul>
-      {{- end }}
-      <span class="rz__side-link">{{ .url | replaceRE "^https?://" "" }} <span aria-hidden="true">↗</span></span>
-    </a>
     {{- end }}
   </section>
 

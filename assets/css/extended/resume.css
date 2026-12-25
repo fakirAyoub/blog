@@ -330,8 +330,17 @@ body:has(.rz) li {
 }
 
 /* ---------- Side projects ---------- */
+.rz__tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+}
+.rz__tools .rz__side-desc { margin-top: 0.6rem; }
+.rz__tools .rz__side-link { margin-top: auto; }
+.rz__tools a:focus-visible { outline: 3px solid var(--rz-accent); outline-offset: 3px; }
 .rz__side {
-  display: block;
+  display: flex;
+  flex-direction: column;
   position: relative;
   padding: 1.4rem 1.5rem;
   background: var(--rz-card);
